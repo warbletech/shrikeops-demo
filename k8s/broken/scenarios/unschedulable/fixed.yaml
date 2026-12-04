@@ -4,8 +4,8 @@ kind: Namespace
 metadata:
   name: broken-scheduling
   labels:
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "unschedulable"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "unschedulable"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -14,8 +14,8 @@ metadata:
   namespace: broken-scheduling
   labels:
     app: too-big
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "unschedulable"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "unschedulable"
 spec:
   replicas: 1
   selector:
@@ -25,8 +25,8 @@ spec:
     metadata:
       labels:
         app: too-big
-        app.kubernetes.io/part-of: shrikeops-demo
-        shrikeops-demo/broken-sample: "unschedulable"
+        app.kubernetes.io/part-of: thornward-demo
+        thornward-demo/broken-sample: "unschedulable"
     spec:
       automountServiceAccountToken: false
       containers:
@@ -55,8 +55,8 @@ metadata:
   namespace: broken-scheduling
   labels:
     app: wrong-node
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "unschedulable"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "unschedulable"
 spec:
   replicas: 1
   selector:
@@ -66,8 +66,8 @@ spec:
     metadata:
       labels:
         app: wrong-node
-        app.kubernetes.io/part-of: shrikeops-demo
-        shrikeops-demo/broken-sample: "unschedulable"
+        app.kubernetes.io/part-of: thornward-demo
+        thornward-demo/broken-sample: "unschedulable"
     spec:
       automountServiceAccountToken: false
       containers:

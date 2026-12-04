@@ -1,6 +1,6 @@
-# ShrikeOps GitHub App — PR Check Integration
+# Thornward GitHub App — PR Check Integration
 
-Every PR that touches a `.yaml` or `.yml` file automatically triggers a ShrikeOps Scan. Results appear as a **GitHub Check** directly in the PR, with inline annotations per finding.
+Every PR that touches a `.yaml` or `.yml` file automatically triggers a Thornward Scan. Results appear as a **GitHub Check** directly in the PR, with inline annotations per finding.
 
 ---
 
@@ -10,10 +10,10 @@ Every PR that touches a `.yaml` or `.yml` file automatically triggers a ShrikeOp
 PR opened/updated
        │
        ▼
-GitHub webhook ──► https://warblecloud.com/api/shrikeops-webhook
+GitHub webhook ──► https://warblecloud.com/api/thornward-webhook
        │
        ▼
-ShrikeOps fetches changed YAML files from PR diff
+Thornward fetches changed YAML files from PR diff
        │
        ▼
 Scans each file: Polaris + kube-score + Pluto + OPA
@@ -29,17 +29,17 @@ Posts GitHub Check with:
 
 ## Setup Steps
 
-### 1. Install the ShrikeOps GitHub App
+### 1. Install the Thornward GitHub App
 
-Go to: **[github.com/apps/ShrikeOps](https://github.com/apps/ShrikeOps)**  
-Click **Install** → select the repositories you want ShrikeOps to guard.
+Go to: **[github.com/apps/Thornward](https://github.com/apps/Thornward)**  
+Click **Install** → select the repositories you want Thornward to guard.
 
 ### 2. Configure Branch Protection
 
 1. Go to repo → **Settings → Branches → Branch protection rules**
 2. For `main` (or your default branch):
    - ✅ **Require status checks to pass before merging**
-   - Add status check: `ShrikeOps Security Scan`
+   - Add status check: `Thornward Security Scan`
    - ✅ **Require branches to be up to date**
 
 ### 3. Verify a PR Check
@@ -47,9 +47,9 @@ Click **Install** → select the repositories you want ShrikeOps to guard.
 Open any PR that modifies a `.yaml` file. Within seconds you'll see:
 
 ```
-✅ ShrikeOps Security Scan — score: 91 (A)  [Details]
+✅ Thornward Security Scan — score: 91 (A)  [Details]
    or
-❌ ShrikeOps Security Scan — 2 critical findings  [Details]
+❌ Thornward Security Scan — 2 critical findings  [Details]
 ```
 
 Clicking **Details** shows the full scored report with remediation guidance.
@@ -62,7 +62,7 @@ If you prefer Actions over the GitHub App, use the included workflow:
 
 ```bash
 # Already included at:
-.github/workflows/ShrikeOps-scan.yml
+.github/workflows/Thornward-scan.yml
 ```
 
 This workflow:
@@ -90,7 +90,7 @@ This workflow:
 ## Webhook Endpoint
 
 ```
-POST https://warblecloud.com/api/shrikeops-webhook
+POST https://warblecloud.com/api/thornward-webhook
 Content-Type: application/json
 X-Hub-Signature-256: sha256=<hmac-signature>
 ```
@@ -101,6 +101,6 @@ Only `pull_request` events are processed. All other event types return `200 OK` 
 
 ## Support
 
-- **Scanner**: [warblecloud.com/kestrel](https://warbleoss.org)
-- **GitHub setup**: [warblecloud.com/kestrel/github](https://github.com/warbletech/shrikeops)
+- **Scanner**: [warbleoss.org](https://warbleoss.org)
+- **Scanner source**: [github.com/warbletech/thornward](https://github.com/warbletech/thornward)
 - **Email**: [contact@warblecloud.com](mailto:contact@warblecloud.com)

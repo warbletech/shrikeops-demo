@@ -8,8 +8,8 @@ kind: Namespace
 metadata:
   name: broken-config
   labels:
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "missing-config"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "missing-config"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -18,8 +18,8 @@ metadata:
   namespace: broken-config
   labels:
     app: config-api
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "missing-config"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "missing-config"
 spec:
   replicas: 1
   selector:
@@ -29,8 +29,8 @@ spec:
     metadata:
       labels:
         app: config-api
-        app.kubernetes.io/part-of: shrikeops-demo
-        shrikeops-demo/broken-sample: "missing-config"
+        app.kubernetes.io/part-of: thornward-demo
+        thornward-demo/broken-sample: "missing-config"
     spec:
       automountServiceAccountToken: false
       containers:
@@ -65,8 +65,8 @@ metadata:
   namespace: broken-config
   labels:
     app: secret-worker
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "missing-config"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "missing-config"
 spec:
   replicas: 1
   selector:
@@ -76,8 +76,8 @@ spec:
     metadata:
       labels:
         app: secret-worker
-        app.kubernetes.io/part-of: shrikeops-demo
-        shrikeops-demo/broken-sample: "missing-config"
+        app.kubernetes.io/part-of: thornward-demo
+        thornward-demo/broken-sample: "missing-config"
     spec:
       automountServiceAccountToken: false
       volumes:

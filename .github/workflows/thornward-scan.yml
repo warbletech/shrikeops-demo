@@ -1,4 +1,4 @@
-name: ShrikeOps Security Scan
+name: Thornward Security Scan
 
 on:
   push:
@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  ShrikeOps-scan:
+  Thornward-scan:
     name: Scan Kubernetes Manifests
     runs-on: ubuntu-latest
 
@@ -31,7 +31,7 @@ jobs:
         with:
           version: "3.14.0"
 
-      - name: Scan all manifests via ShrikeOps
+      - name: Scan all manifests via Thornward
         id: scan
         env:
           SHRIKE_API: https://warblecloud.com/api/kestrel-scan
@@ -43,7 +43,7 @@ jobs:
           RESULTS_DIR=$(mktemp -d)
           SUMMARY_FILE="$RESULTS_DIR/summary.md"
 
-          echo "## 🦅 ShrikeOps Scan Results" >> "$SUMMARY_FILE"
+          echo "## 🦅 Thornward Scan Results" >> "$SUMMARY_FILE"
           echo "" >> "$SUMMARY_FILE"
           echo "| File | Score | Grade | Critical | High | Status |" >> "$SUMMARY_FILE"
           echo "|------|-------|-------|----------|------|--------|" >> "$SUMMARY_FILE"
@@ -106,7 +106,7 @@ jobs:
             CRIT=$(echo "$RESPONSE"  | jq -r '.summary.critical // 0')
 
             if [ "$CRIT" -gt 0 ]; then
-              echo "::error file=$f::ShrikeOps found CRITICAL findings in $f (score: $SCORE)"
+              echo "::error file=$f::Thornward found CRITICAL findings in $f (score: $SCORE)"
               exit 1
             fi
 

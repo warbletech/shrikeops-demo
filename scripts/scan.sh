@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# scan.sh — Scan a single YAML file via ShrikeOps API
+# scan.sh — Scan a single YAML file via Thornward API
 # Usage: ./scripts/scan.sh <path/to/manifest.yaml> [--json]
 #
 # Options:
 #   --json     Print full JSON response instead of formatted output
 #
 # Prerequisites: curl, jq
-# ShrikeOps API: https://github.com/warbletech/shrikeops (free: 3 scans/day)
+# Thornward API: https://github.com/warbletech/thornward (free: 3 scans/day)
 
 set -euo pipefail
 
-SHRIKE_API="${SHRIKE_API:-https://warblecloud.com/api/kestrel-scan}"  # optional SaaS; prefer local shrikeops binary
+THORNWARD_API="${THORNWARD_API:-${SHRIKE_API:-https://warblecloud.com/api/kestrel-scan}}"  # optional (legacy SHRIKE_API still honoured); SaaS; prefer local thornward binary
 FILE="${1:-}"
 JSON_MODE=false
 [[ "${2:-}" == "--json" ]] && JSON_MODE=true
@@ -25,12 +25,12 @@ if [[ ! -f "$FILE" ]]; then
   exit 1
 fi
 
-echo "🐦 ShrikeOps — scanning: $FILE"
-echo "   API: $SHRIKE_API"
+echo "🐦 Thornward — scanning: $FILE"
+echo "   API: $THORNWARD_API"
 echo ""
 
 MANIFEST=$(cat "$FILE")
-RESPONSE=$(curl -sf -X POST "$SHRIKE_API" \
+RESPONSE=$(curl -sf -X POST "$THORNWARD_API" \
   -H "Content-Type: application/json" \
   -d "{\"manifest\": $(echo "$MANIFEST" | jq -Rs .), \"source\": \"$FILE\"}" \
   --max-time 30)
@@ -63,7 +63,7 @@ if [[ "$CRIT" -gt 0 || "$HIGH" -gt 0 ]]; then
   echo "$RESPONSE" | jq -r '
     .findings[]
     | select(.severity == "CRITICAL" or .severity == "HIGH")
-    | "  [\(.severity | if . == "CRITICAL" then "🔴" else "🟠" end) \(.severity)] \(.rule)\n    → \(.message)\n    → Fix: \(.remediation // "See ShrikeOps docs")\n"
+    | "  [\(.severity | if . == "CRITICAL" then "🔴" else "🟠" end) \(.severity)] \(.rule)\n    → \(.message)\n    → Fix: \(.remediation // "See Thornward docs")\n"
   '
 fi
 

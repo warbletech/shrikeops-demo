@@ -8,8 +8,8 @@ kind: Namespace
 metadata:
   name: broken-readiness
   labels:
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "readiness-probe"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "readiness-probe"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -18,8 +18,8 @@ metadata:
   namespace: broken-readiness
   labels:
     app: web
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "readiness-probe"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "readiness-probe"
 spec:
   replicas: 1
   selector:
@@ -29,8 +29,8 @@ spec:
     metadata:
       labels:
         app: web
-        app.kubernetes.io/part-of: shrikeops-demo
-        shrikeops-demo/broken-sample: "readiness-probe"
+        app.kubernetes.io/part-of: thornward-demo
+        thornward-demo/broken-sample: "readiness-probe"
     spec:
       automountServiceAccountToken: false
       volumes:

@@ -1,4 +1,4 @@
-# ShrikeOps — Connect to EKS and Scan a Live Cluster
+# Thornward — Connect to EKS and Scan a Live Cluster
 
 ## Prerequisites
 
@@ -60,7 +60,7 @@ kubectl get deployments --all-namespaces -o yaml > eks-deployments.yaml
     aws eks update-kubeconfig --name ${{ vars.EKS_CLUSTER }} --region us-east-1
     kubectl get deployments --all-namespaces -o yaml > /tmp/eks.yaml
     
-    RESPONSE=$(curl -sf -X POST https://warblecloud.com/api/shrikeops-scan \
+    RESPONSE=$(curl -sf -X POST https://warblecloud.com/api/thornward-scan \
       -H "Content-Type: application/json" \
       -d "{\"manifest\": $(cat /tmp/eks.yaml | jq -Rs .), \"source\": \"eks:${{ vars.EKS_CLUSTER }}\"}")
     
@@ -82,8 +82,8 @@ eksctl utils associate-iam-oidc-provider \
 
 # Create service account with IAM role
 eksctl create iamserviceaccount \
-  --name shrike-scanner \
-  --namespace ShrikeOps \
+  --name thornward-scanner \
+  --namespace thornward \
   --cluster MY_CLUSTER \
   --attach-policy-arn arn:aws:iam::aws:policy/AmazonEKSReadOnlyPolicy \
   --approve

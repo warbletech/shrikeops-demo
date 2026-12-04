@@ -1,7 +1,7 @@
 name: Broken workloads
 
 # Validates the evaluator samples in k8s/broken/ and proves on a real kind cluster that each one
-# reaches its documented broken state, that the heron-ops cluster tools show the evidence, and that
+# reaches its documented broken state, that the fenward cluster tools show the evidence, and that
 # the fixed/ versions become healthy. Runs on GitHub-hosted runners; needs no secrets.
 
 on:
@@ -33,7 +33,7 @@ env:
   KUBECONFORM_VERSION: v0.8.0
   KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
   METRICS_SERVER_VERSION: v0.9.1
-  # heron-ops commit pinned by warble-army's heron-ops submodule (what evaluators build).
+  # fenward commit pinned by warble-army's fenward submodule (what evaluators build).
   HERON_OPS_REF: 7749c00b48bc43e727aac509d1fad56609ea9da0
 
 jobs:
@@ -75,20 +75,20 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: warbletech/heron-ops
+          repository: warbletech/fenward
           ref: ${{ env.HERON_OPS_REF }}
-          path: .heron-ops
+          path: .fenward
           persist-credentials: false
 
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          # heron-ops' go.work needs a newer Go than go.mod's minimum
+          # fenward' go.work needs a newer Go than go.mod's minimum
           go-version: stable
-          cache-dependency-path: .heron-ops/go.sum
+          cache-dependency-path: .fenward/go.sum
 
-      - name: Build heron-ops
-        working-directory: .heron-ops
-        run: go build -o "$RUNNER_TEMP/heron-ops" .
+      - name: Build fenward
+        working-directory: .fenward
+        run: go build -o "$RUNNER_TEMP/fenward" .
 
       - name: Create kind cluster
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
@@ -106,7 +106,7 @@ jobs:
 
       - name: Break, diagnose, fix
         env:
-          MCP_SERVER: ${{ runner.temp }}/heron-ops --mode=readonly --kubeconfig /home/runner/.kube/config
+          MCP_SERVER: ${{ runner.temp }}/fenward --mode=readonly --kubeconfig /home/runner/.kube/config
         run: scripts/test-broken-workloads.sh
 
       - name: Cleanup

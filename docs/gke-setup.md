@@ -1,4 +1,4 @@
-# ShrikeOps — Connect to GKE and Scan a Live Cluster
+# Thornward — Connect to GKE and Scan a Live Cluster
 
 ## Prerequisites
 
@@ -46,7 +46,7 @@ kubectl get deployments -n production -o yaml > production-deployments.yaml
 
 ---
 
-## Step 3 — Scan with ShrikeOps
+## Step 3 — Scan with Thornward
 
 ```bash
 # Scan a single exported file
@@ -66,7 +66,7 @@ kubectl get deployments -n production -o yaml > production-deployments.yaml
 
 ```bash
 # Scan and save JSON report
-curl -s -X POST https://warblecloud.com/api/shrikeops-scan \
+curl -s -X POST https://warblecloud.com/api/thornward-scan \
   -H "Content-Type: application/json" \
   -d "{\"manifest\": $(cat deployments.yaml | jq -Rs .), \"source\": \"gke:MY_CLUSTER/deployments\"}" \
   > report.json
@@ -90,12 +90,12 @@ Add this step to your `cloudbuild.yaml` to scan before deployment:
     - '-c'
     - |
       kubectl get deployments --all-namespaces -o yaml > /tmp/workloads.yaml
-      RESPONSE=$(curl -sf -X POST https://warblecloud.com/api/shrikeops-scan \
+      RESPONSE=$(curl -sf -X POST https://warblecloud.com/api/thornward-scan \
         -H "Content-Type: application/json" \
         -d "{\"manifest\": $(cat /tmp/workloads.yaml | jq -Rs .), \"source\": \"gke:$CLUSTER_NAME\"}")
       CRIT=$(echo "$RESPONSE" | jq -r '.summary.critical // 0')
       [ "$CRIT" -gt 0 ] && { echo "❌ Critical findings — blocking deploy"; exit 1; }
-      echo "✅ ShrikeOps Scan passed"
+      echo "✅ Thornward Scan passed"
 ```
 
 ---
@@ -112,9 +112,9 @@ gcloud container clusters update MY_CLUSTER \
 
 # Bind a Kubernetes ServiceAccount to a GCP ServiceAccount
 gcloud iam service-accounts add-iam-policy-binding \
-  shrike-scanner@MY_PROJECT.iam.gserviceaccount.com \
+  thornward-scanner@MY_PROJECT.iam.gserviceaccount.com \
   --role roles/iam.workloadIdentityUser \
-  --member "serviceAccount:MY_PROJECT.svc.id.goog[ShrikeOps/shrike-sa]"
+  --member "serviceAccount:MY_PROJECT.svc.id.goog[thornward/thornward-sa]"
 ```
 
 ---

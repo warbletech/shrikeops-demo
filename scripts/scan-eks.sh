@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scan-eks.sh — Export running workloads from an EKS cluster and scan via ShrikeOps
+# scan-eks.sh — Export running workloads from an EKS cluster and scan via Thornward
 #
 # Usage:
 #   ./scripts/scan-eks.sh --cluster my-cluster --region us-east-1
@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-SHRIKE_API="${SHRIKE_API:-https://warblecloud.com/api/kestrel-scan}"  # optional SaaS; prefer local shrikeops binary
+THORNWARD_API="${THORNWARD_API:-${SHRIKE_API:-https://warblecloud.com/api/kestrel-scan}}"  # optional (legacy SHRIKE_API still honoured); SaaS; prefer local thornward binary
 CLUSTER=""
 REGION="us-east-1"
 NAMESPACE="--all-namespaces"
@@ -28,7 +28,7 @@ if [[ -z "$CLUSTER" ]]; then
   exit 1
 fi
 
-echo "🐦 ShrikeOps — EKS Live Cluster Scan"
+echo "🐦 Thornward — EKS Live Cluster Scan"
 echo "   Cluster: $CLUSTER"
 echo "   Region:  $REGION"
 echo ""
@@ -56,7 +56,7 @@ for RESOURCE in "${RESOURCES[@]}"; do
   f="$EXPORT_DIR/$RESOURCE.yaml"
   [[ ! -s "$f" ]] && continue
 
-  RESPONSE=$(curl -sf -X POST "$SHRIKE_API" \
+  RESPONSE=$(curl -sf -X POST "$THORNWARD_API" \
     -H "Content-Type: application/json" \
     -d "{\"manifest\": $(cat "$f" | jq -Rs .), \"source\": \"eks:$CLUSTER/$RESOURCE\"}" \
     --max-time 30 2>/dev/null) || continue

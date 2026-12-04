@@ -1,9 +1,9 @@
 # Broken workloads for evaluators
 
 These manifests are **valid Kubernetes YAML that fails at runtime**. They give evaluators something real to
-diagnose with Heron Ops / Starling Lite on a local cluster (for example kind). This is different from
+diagnose with Fenward / Starling Lite on a local cluster (for example kind). This is different from
 [`../bad/`](../bad/), which holds *misconfigurations* (privileged pod, root container, no limits, deprecated API)
-for the ShrikeOps scanner to catch statically without running anything.
+for the Thornward scanner to catch statically without running anything.
 
 > Only apply these to a **disposable** cluster. `scripts/broken-workloads.sh` refuses to run unless the current
 > kubectl context looks local (`kind-*`, `minikube`, `k3d-*`, `docker-desktop`, ...).
@@ -22,7 +22,7 @@ no privileged containers.
 
 All three scan as grade A (91.8, no high findings): they **break when they run**, not because they are badly written.
 
-> **Note on the OOM sample:** Heron Ops `get_pod` prints each container's *current* state, not `lastState`. Between
+> **Note on the OOM sample:** Fenward `get_pod` prints each container's *current* state, not `lastState`. Between
 > restarts it usually shows `state=Waiting(CrashLoopBackOff)` with a rising restart count. `Terminated(OOMKilled)`
 > only shows up if the call lands in the short window after the kill. `list_events` for the namespace shows
 > `BackOff` (restarting failed container), not an OOM event. To confirm the reason, run `kubectl -n demo describe pod -l app=memory-hog`
@@ -63,14 +63,14 @@ scripts/broken-workloads.sh fix readiness-probe   # apply a fixed/ version to ch
 scripts/broken-workloads.sh cleanup            # delete every sample namespace
 ```
 
-Then ask your MCP client (Starling Lite or Heron Ops in `--mode=readonly`):
+Then ask your MCP client (Starling Lite or Fenward in `--mode=readonly`):
 
 > What is unhealthy in namespace demo? Propose a fix without changing anything.
 
 To see what an agent sees without an MCP client, call a tool directly:
 
 ```bash
-MCP_SERVER="heron-ops --kubeconfig $HOME/.kube/config" \
+MCP_SERVER="fenward --kubeconfig $HOME/.kube/config" \
   scripts/mcp-call.py list_events '{"namespace":"broken-config"}'
 ```
 
@@ -88,6 +88,6 @@ and shellcheck. It then creates a kind cluster with metrics-server and runs
 [`scripts/test-broken-workloads.sh`](../../scripts/test-broken-workloads.sh), which:
 
 1. applies every sample and waits until each reaches the broken state described above,
-2. calls the Heron Ops cluster tools (`get_pod`, `get_pod_logs`, `list_events`, `get_configmap`, `list_hpas`) and
+2. calls the Fenward cluster tools (`get_pod`, `get_pod_logs`, `list_events`, `get_configmap`, `list_hpas`) and
    checks that they show the evidence these READMEs describe,
 3. applies the `fixed/` versions and waits until every Deployment rolls out and the HPA reports CPU utilisation.
