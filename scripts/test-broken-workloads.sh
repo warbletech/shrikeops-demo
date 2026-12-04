@@ -3,7 +3,7 @@
 # End-to-end check for k8s/broken/ on a disposable cluster (used by CI on kind).
 #
 #   1. apply every sample and wait until each reaches its documented broken state
-#   2. if MCP_SERVER is set (e.g. a heron-ops binary), check that the cluster tools
+#   2. if MCP_SERVER is set (e.g. a fenward binary), check that the cluster tools
 #      show the evidence the READMEs promise (get_pod, get_pod_logs, list_events)
 #   3. apply the fixed/ versions and wait until everything is healthy
 #
@@ -91,7 +91,7 @@ if [[ -n "${MCP_SERVER:-}" ]]; then
   mcp_expect "bad-image waiting reason" "ImagePull" get_pod "{\"namespace\":\"demo\",\"name\":\"$p\"}"
   mcp_expect "bad-image pull failure event" "busybox:1.36-does-not-exist" list_events '{"namespace":"demo"}'
   p="$(pod_of demo memory-hog)"
-  echo "  info get_pod memory-hog (current state only; heron-ops does not render lastState):"
+  echo "  info get_pod memory-hog (current state only; fenward does not render lastState):"
   { "$MCP" get_pod "{\"namespace\":\"demo\",\"name\":\"$p\"}" || true; } | sed 's/^/        /'
   mcp_expect "memory-hog restarts" "restarts=" get_pod "{\"namespace\":\"demo\",\"name\":\"$p\"}"
   p="$(pod_of broken-config config-api)"

@@ -5,4 +5,4 @@ kind: Namespace
 metadata:
   name: demo
   labels:
-    app.kubernetes.io/part-of: shrikeops-demo
+    app.kubernetes.io/part-of: thornward-demo

@@ -10,7 +10,7 @@ metadata:
   namespace: demo
   labels:
     app: broken-api
-    app.kubernetes.io/part-of: shrikeops-demo
+    app.kubernetes.io/part-of: thornward-demo
 spec:
   replicas: 1
   selector:

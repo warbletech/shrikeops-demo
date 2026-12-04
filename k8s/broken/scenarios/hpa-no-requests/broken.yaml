@@ -8,8 +8,8 @@ kind: Namespace
 metadata:
   name: broken-hpa
   labels:
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "hpa-no-requests"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "hpa-no-requests"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -18,8 +18,8 @@ metadata:
   namespace: broken-hpa
   labels:
     app: api
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "hpa-no-requests"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "hpa-no-requests"
 spec:
   replicas: 1
   selector:
@@ -29,8 +29,8 @@ spec:
     metadata:
       labels:
         app: api
-        app.kubernetes.io/part-of: shrikeops-demo
-        shrikeops-demo/broken-sample: "hpa-no-requests"
+        app.kubernetes.io/part-of: thornward-demo
+        thornward-demo/broken-sample: "hpa-no-requests"
     spec:
       automountServiceAccountToken: false
       containers:
@@ -56,8 +56,8 @@ metadata:
   name: api
   namespace: broken-hpa
   labels:
-    app.kubernetes.io/part-of: shrikeops-demo
-    shrikeops-demo/broken-sample: "hpa-no-requests"
+    app.kubernetes.io/part-of: thornward-demo
+    thornward-demo/broken-sample: "hpa-no-requests"
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

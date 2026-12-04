@@ -5,7 +5,7 @@ Two Deployments in namespace `broken-scheduling` can never be placed on a node, 
 | Workload | Root cause |
 |----------|------------|
 | `too-big` | Requests 64 CPUs, more than a laptop or kind node has |
-| `wrong-node` | `nodeSelector: shrikeops-demo/disk: nvme` matches no node |
+| `wrong-node` | `nodeSelector: thornward-demo/disk: nvme` matches no node |
 
 ## Apply
 
